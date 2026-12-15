@@ -1,0 +1,375 @@
+<title>Bach Solo Live</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: één smalle kolom als een concertprogramma — maandkoppen, per avond een regel met datum, uitvoerder en de zes suites als register. */
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6676;
+  --line: #d5d9e1;
+  --accent: #8a2f2a;
+  --accent-soft: #f3e3e1;
+  --suite-off: #e3e6ec;
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a1f28; --ink: #e7e9ee; --muted: #9aa3b2; --line: #2c3340;
+    --accent: #e08a80; --accent-soft: #3a2324; --suite-off: #262c37; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --ink: #e7e9ee; --muted: #9aa3b2; --line: #2c3340;
+  --accent: #e08a80; --accent-soft: #3a2324; --suite-off: #262c37; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 10px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+.lede { margin: 0; max-width: 62ch; color: var(--muted); }
+.meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 20px; }
+.chip { font: 500 13px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: var(--bg); opacity: .75; }
+.chip:focus-visible, a:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toggle { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+.month { font-family: var(--display); font-weight: 500; font-style: italic; font-size: 22px; margin: 28px 0 8px; display: flex; align-items: baseline; gap: 10px; }
+.month span { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--muted); }
+ol.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.date { text-align: center; font-variant-numeric: tabular-nums; }
+.date .d { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; display: block; }
+.date .w { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.main { min-width: 0; display: grid; gap: 4px; }
+.who { font-weight: 600; font-size: 16px; }
+.where { color: var(--muted); }
+.where b { color: var(--ink); font-weight: 500; }
+.prog { font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.register { display: inline-flex; gap: 2px; font-family: var(--mono); font-size: 11px; }
+.register i { font-style: normal; width: 22px; text-align: center; padding: 2px 0; background: var(--suite-off); color: var(--muted); border-radius: 3px; }
+.register i.on { background: var(--accent); color: var(--surface); }
+.tag { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
+.tag.plain { background: var(--suite-off); color: var(--muted); }
+.tag.unconfirmed { background: transparent; color: var(--accent); border: 1px dashed var(--accent); }
+.side { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.cc { font-family: var(--mono); font-size: 12px; font-weight: 500; border: 1px solid var(--line); padding: 1px 6px; border-radius: 3px; }
+.side a { color: var(--accent); font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.side a:hover { text-decoration: underline; }
+.src { font-size: 12px; color: var(--muted); }
+.empty { padding: 32px 0; color: var(--muted); }
+section.watch { margin-top: 48px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; margin: 0 0 4px; }
+.watch p.sub { margin: 0 0 12px; color: var(--muted); }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.wcard .when { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.wcard .t { font-weight: 600; }
+.wcard p { margin: 0; font-size: 14px; color: var(--muted); }
+.wcard a { color: var(--accent); font-size: 13px; text-decoration: none; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-width: 70ch; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 52px minmax(0, 1fr); }
+  .side { grid-column: 2; justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; }
+  .toggle { margin-left: 0; }
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tab { display: inline-flex; flex-direction: column; gap: 2px; padding: 8px 0 10px; margin-bottom: -1px; text-decoration: none;
+  color: var(--muted); font-weight: 600; font-size: 15px; border-bottom: 3px solid transparent; }
+.tab span { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .04em; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.register.wide i { width: 26px; }
+@media (prefers-reduced-motion: no-preference) { .chip, .tab { transition: background .15s, color .15s, border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Kies de werken">
+    <a class="tab" role="tab" id="tab-cello" href="#cello" aria-selected="true">Cellosuites <span>BWV 1007–1012</span></a>
+    <a class="tab" role="tab" id="tab-viool" href="#viool" aria-selected="false">Vioolsonates &amp; partita's <span>BWV 1001–1006</span></a>
+    <a class="tab" role="tab" id="tab-passie" href="#passie" aria-selected="false">Passies rond Pasen <span>BWV 244–245</span></a>
+  </nav>
+  <header>
+    <div class="eyebrow" id="eyebrow">BWV 1007–1012 · live in West-Europa</div>
+    <h1><span id="h1Text">Cellosuites</span> <em>live</em></h1>
+    <p class="lede" id="lede">Elke uitvoering van Bachs zes suites voor cello solo die we vonden in Nederland, België, Duitsland, Frankrijk, Zwitserland en het Verenigd Koninkrijk, voor de komende twaalf maanden en gesorteerd op datum.</p>
+    <div class="meta" id="meta">Concerten laden…</div>
+  </header>
+
+  <div class="controls" role="group" aria-label="Filter op land">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <label class="toggle" for="onlyComplete"><input type="checkbox" id="onlyComplete"> <span id="toggleText">Alleen alle zes suites</span></label>
+  </div>
+
+  <div id="list"><p class="empty">De concertlijst wordt geladen.</p></div>
+
+  <section class="watch" id="watchSec" hidden>
+    <h2>Nog niet aangekondigd</h2>
+    <p class="sub" id="watchSub">Festivals en tournees waar de suites waarschijnlijk klinken, maar zonder bevestigde datum of programma.</p>
+    <div class="wgrid" id="watch"></div>
+  </section>
+
+  <footer>
+    <div id="registerNote">Het register bij elk concert toont welke suites (I–VI) gespeeld worden, voor zover de zaal dat vermeldt. Grijze blokjes betekenen dat het programma niet per suite bekend is.</div>
+    <div>Een concert met het label <em>onbevestigd</em> komt uit één bron en staat nog niet op de site van de zaal of de musicus.</div>
+    <div>De lijst wordt samengesteld door het web te doorzoeken op zaalagenda's, festivalprogramma's en concertsites. Controleer datum en tijd altijd bij de zaal voordat je kaartjes koopt.</div>
+  </footer>
+</div>
+
+<script id="concert-data" type="application/json">
+{
+ "updated": "2026-12-15",
+ "window": {
+  "from": "2026-12-15",
+  "to": "2027-12-15"
+ },
+ "concerts": [],
+ "watch": [],
+ "agendas": []
+}
+</script>
+<script id="violin-data" type="application/json">
+{
+ "updated": "2026-12-15",
+ "window": {
+  "from": "2026-12-15",
+  "to": "2027-12-15"
+ },
+ "concerts": [],
+ "watch": [],
+ "agendas": []
+}
+</script>
+<script id="passion-data" type="application/json">
+{
+ "updated": "2026-12-15",
+ "window": {
+  "from": "2026-12-15",
+  "to": "2027-12-15"
+ },
+ "concerts": [],
+ "watch": [],
+ "agendas": []
+}
+</script>
+<script>
+(function () {
+  var COUNTRIES = [
+    ["NL", "Nederland"], ["BE", "België"], ["DE", "Duitsland"],
+    ["FR", "Frankrijk"], ["CH", "Zwitserland"], ["GB", "Verenigd Koninkrijk"]
+  ];
+  var NAMES = Object.fromEntries(COUNTRIES);
+  var WORKS = {
+    cello: {
+      block: "concert-data", wide: false,
+      eyebrow: "BWV 1007–1012 · live in West-Europa", title: "Cellosuites", unit: "Suites",
+      lede: "Elke uitvoering van Bachs zes suites voor cello solo die we vonden in Nederland, België, Duitsland, Frankrijk, Zwitserland en het Verenigd Koninkrijk, voor de komende twaalf maanden en gesorteerd op datum.",
+      toggle: "Alleen alle zes suites",
+      watchSub: "Festivals en tournees waar de suites waarschijnlijk klinken, maar zonder bevestigde datum of programma.",
+      registerNote: "Het register bij elk concert toont welke suites (I–VI) gespeeld worden, voor zover de zaal dat vermeldt. Grijze blokjes betekenen dat het programma niet per suite bekend is.",
+      labels: ["I", "II", "III", "IV", "V", "VI"],
+      names: ["Suite I in G", "Suite II in d", "Suite III in C", "Suite IV in E♭", "Suite V in c", "Suite VI in D"],
+      bwv: 1007
+    },
+    viool: {
+      block: "violin-data", wide: true,
+      eyebrow: "BWV 1001–1006 · live in West-Europa", title: "Vioolsonates & partita's", unit: "Werken",
+      lede: "Elke uitvoering van Bachs drie sonates en drie partita's voor viool solo die we vonden in Nederland, België, Duitsland, Frankrijk, Zwitserland en het Verenigd Koninkrijk, voor de komende twaalf maanden en gesorteerd op datum.",
+      toggle: "Alleen de complete cyclus",
+      watchSub: "Festivals en tournees waar de sonates en partita's waarschijnlijk klinken, maar zonder bevestigde datum of programma.",
+      registerNote: "Het register bij elk concert toont welke werken gespeeld worden: S1–S3 zijn de sonates, P1–P3 de partita's, in de volgorde van BWV 1001–1006. Grijze blokjes betekenen dat het programma niet per werk bekend is.",
+      labels: ["S1", "P1", "S2", "P2", "S3", "P3"],
+      names: ["Sonate nr. 1 in g", "Partita nr. 1 in b", "Sonate nr. 2 in a", "Partita nr. 2 in d", "Sonate nr. 3 in C", "Partita nr. 3 in E"],
+      bwv: 1001
+    },
+    passie: {
+      block: "passion-data", wide: true,
+      eyebrow: "BWV 244–245 · rond Pasen 2027", title: "Matthäus- & Johannes-Passion", unit: "Passie",
+      lede: "Uitvoeringen van Bachs Matthäus-Passion en Johannes-Passion rond Pasen 2027 (zondag 28 maart), van 1 februari tot half april: in en rond Haarlem en Amsterdam, en binnen ongeveer twee uur rijden van Melay (Haute-Marne).",
+      toggle: "Alleen volledige uitvoeringen",
+      watchSub: "Plaatsen en koren waar een Passie te verwachten is, maar zonder bevestigde datum of programma.",
+      registerNote: "Het register bij elk concert toont welke Passie klinkt: MP is de Matthäus-Passion (BWV 244), JP de Johannes-Passion (BWV 245). Reistijden vanaf Melay zijn schattingen.",
+      labels: ["MP", "JP"],
+      names: ["Matthäus-Passion", "Johannes-Passion"],
+      bwv: 244,
+      countries: [["NL", "Haarlem–Amsterdam"], ["FR", "Rond Melay (FR)"], ["CH", "Rond Melay (CH)"], ["DE", "Rond Melay (DE)"]]
+    }
+  };
+  var state = { tab: "cello", country: "ALL", onlyComplete: false, data: null, sets: {} };
+  function work() { return WORKS[state.tab]; }
+
+  try { var saved = localStorage.getItem("cs-country"); if (saved) state.country = saved; } catch (e) {}
+
+  var fmtMonth = new Intl.DateTimeFormat("nl-NL", { month: "long", year: "numeric" });
+  var fmtDay = new Intl.DateTimeFormat("nl-NL", { weekday: "short" });
+  var fmtLong = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+  var fmtShort = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short" });
+
+  function parse(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function inWindow(c) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var limit = new Date(today); limit.setFullYear(limit.getFullYear() + 1);
+    var end = parse(c.endDate || c.date), start = parse(c.date);
+    return end >= today && start <= limit;
+  }
+
+  function visible() {
+    return state.data.concerts.filter(function (c) {
+      return inWindow(c)
+        && (state.country === "ALL" || c.country === state.country)
+        && (!state.onlyComplete || c.complete);
+    }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || "").localeCompare(b.time || ""); });
+  }
+
+  function renderChips() {
+    var box = document.getElementById("chips"); box.textContent = "";
+    var all = state.data.concerts.filter(inWindow);
+    var opts = [["ALL", work().countries ? "Alles" : "Alle landen"]].concat(work().countries || COUNTRIES);
+    if (!opts.some(function (o) { return o[0] === state.country; })) state.country = "ALL";
+    opts.forEach(function (o) {
+      var count = o[0] === "ALL" ? all.length : all.filter(function (c) { return c.country === o[0]; }).length;
+      if (work().countries && o[0] !== "ALL" && !count) return;
+      var b = el("button", "chip"); b.type = "button"; b.id = "chip-" + o[0];
+      b.setAttribute("aria-pressed", String(state.country === o[0]));
+      b.append(el("span", null, o[1]), el("span", "n", String(count)));
+      b.addEventListener("click", function () {
+        state.country = o[0];
+        try { localStorage.setItem("cs-country", o[0]); } catch (e) {}
+        render();
+      });
+      box.append(b);
+    });
+  }
+
+  function register(c) {
+    var w = work();
+    var r = el("span", w.wide ? "register wide" : "register");
+    r.setAttribute("aria-label", c.suites
+      ? w.unit + ": " + c.suites.map(function (n) { return w.names[n - 1]; }).join(", ")
+      : "Programma per werk onbekend");
+    w.labels.forEach(function (n, i) {
+      var on = c.suites ? c.suites.indexOf(i + 1) !== -1 : false;
+      var s = el("i", on ? "on" : "", n); s.title = w.names[i] + ", BWV " + (w.bwv + i);
+      r.append(s);
+    });
+    return r;
+  }
+
+  function row(c) {
+    var li = el("li", "row");
+    var d = parse(c.date);
+    var date = el("div", "date");
+    date.append(el("span", "d", String(d.getDate())), el("span", "w", fmtDay.format(d).replace(".", "")));
+    var main = el("div", "main");
+    main.append(el("div", "who", c.performer));
+    var where = el("div", "where"); var b = el("b", null, c.venue);
+    where.append(b, document.createTextNode(" · " + c.city));
+    main.append(where, el("div", "prog", c.program));
+    var tags = el("div", "tags"); tags.append(register(c));
+    if (c.confirmed === false) {
+      var u = el("span", "tag unconfirmed", "onbevestigd");
+      u.title = "Nog niet bevestigd door de zaal of de musicus";
+      tags.append(u);
+    }
+    if (c.amateur) {
+      var am = el("span", "tag plain", "amateurkoor");
+      am.title = "Amateurkoor met beroepsorkest en -solisten";
+      tags.append(am);
+    }
+    if (c.complete) tags.append(el("span", "tag", "integraal"));
+    if (c.endDate) tags.append(el("span", "tag plain", "t/m " + fmtShort.format(parse(c.endDate))));
+    if (c.time) tags.append(el("span", "tag plain", c.time + " uur"));
+    if (c.price) tags.append(el("span", "tag plain", c.price));
+    if (c.distance) tags.append(el("span", "tag plain", c.distance));
+    main.append(tags);
+    var side = el("div", "side");
+    var cc = el("span", "cc", c.country); cc.title = NAMES[c.country] || c.country;
+    var a = el("a", null, "Info & tickets ↗"); a.href = c.url; a.target = "_blank"; a.rel = "noopener";
+    side.append(cc, a, el("span", "src", c.source));
+    li.append(date, main, side);
+    return li;
+  }
+
+  function renderList() {
+    var box = document.getElementById("list"); box.textContent = "";
+    var items = visible();
+    if (!items.length) {
+      box.append(el("p", "empty", "Geen concerten met deze filters. Kies een ander land of zet het filter op de complete cyclus uit.")); return;
+    }
+    var groups = {};
+    items.forEach(function (c) { var k = c.date.slice(0, 7); (groups[k] = groups[k] || []).push(c); });
+    Object.keys(groups).sort().forEach(function (k) {
+      var h = el("h3", "month", fmtMonth.format(parse(k + "-01")));
+      h.append(el("span", null, groups[k].length + (groups[k].length === 1 ? " concert" : " concerten")));
+      var ol = el("ol", "list"); groups[k].forEach(function (c) { ol.append(row(c)); });
+      box.append(h, ol);
+    });
+  }
+
+  function renderWatch() {
+    var w = state.data.watch || []; var box = document.getElementById("watch"); box.textContent = "";
+    document.getElementById("watchSec").hidden = !w.length;
+    w.forEach(function (x) {
+      var c = el("div", "wcard");
+      c.append(el("span", "when", x.when + (x.country ? " · " + x.country : "")), el("span", "t", x.title), el("p", null, x.note));
+      var a = el("a", null, "Website ↗"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; c.append(a);
+      box.append(c);
+    });
+  }
+
+  function setText(id, text) { document.getElementById(id).textContent = text; }
+
+  function renderTabs() {
+    var w = work();
+    Object.keys(WORKS).forEach(function (k) {
+      document.getElementById("tab-" + k).setAttribute("aria-selected", String(k === state.tab));
+    });
+    setText("eyebrow", w.eyebrow); setText("h1Text", w.title); setText("lede", w.lede);
+    setText("toggleText", w.toggle); setText("watchSub", w.watchSub); setText("registerNote", w.registerNote);
+  }
+
+  function render() {
+    renderTabs();
+    state.data = state.sets[state.tab];
+    if (!state.data) {
+      setText("meta", "De concertlijst kon niet gelezen worden.");
+      document.getElementById("chips").textContent = "";
+      document.getElementById("watchSec").hidden = true;
+      var box = document.getElementById("list"); box.textContent = "";
+      box.append(el("p", "empty", "Deze concertlijst is beschadigd. De volgende update op maandag zet hem opnieuw neer."));
+      return;
+    }
+    renderChips(); renderList(); renderWatch();
+    var n = state.data.concerts.filter(inWindow).length;
+    setText("meta", n + " uitvoeringen · laatst doorzocht op " + fmtLong.format(parse(state.data.updated)));
+  }
+
+  function tabFromHash() { var k = location.hash.slice(1); return WORKS[k] ? k : "cello"; }
+
+  document.getElementById("onlyComplete").addEventListener("change", function (e) { state.onlyComplete = e.target.checked; renderList(); });
+  window.addEventListener("hashchange", function () { state.tab = tabFromHash(); render(); });
+
+  Object.keys(WORKS).forEach(function (k) {
+    try { state.sets[k] = JSON.parse(document.getElementById(WORKS[k].block).textContent); }
+    catch (e) { state.sets[k] = null; }
+  });
+  state.tab = tabFromHash();
+  render();
+})();
+</script>
