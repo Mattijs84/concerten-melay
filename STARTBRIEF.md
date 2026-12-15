@@ -76,13 +76,11 @@ Elke les hieronder kostte minstens één foute of gemiste vermelding.
 - Verzin niets: onbekend blijft `null`.
 
 **Netwerk en toestemming**
-- De cloudomgeving **"muziek"** heeft een allowlist met al veel hosts rond Melay. Gebruik die environment
-  (of vraag de eigenaar om een eigen). Een host die doorstuurt (bijv. naar `www.`) moet er ook op.
-- Hosts die al toegestaan zijn en nuttig voor deze regio: `opera-dijon.fr`, `opera-nancy.fr` / `www.opera-nancy.fr`
-  (Opéra national de Lorraine), `www.citemusicale-metz.fr`, `www.lafilature.org` (Mulhouse), `les2scenes.fr`
-  (Besançon), `www.bachakademie.de`, `www.basler-madrigalisten.ch`, `www.lacetra.ch`, `goetheanum.ch`,
-  `www.goetheanum-buehne.ch`, `srmk.goetheanum.org` (Dornach), `www.ajam.fr` (Alsace), `www.jds.fr`,
-  `bachtrack.com`, `festival-salon.fr`, `www.festivalpremiermouvement.com`.
+- Dit project draait in een eigen cloudomgeving **"concerten-melay"**, los van "muziek" (de omgeving van
+  Bach Solo Live). Verander "muziek" nooit vanuit dit project, en andersom. De allowlist begint klein:
+  `www.jds.fr`, `bachtrack.com`, `cdn.bachtrack.com`, `opera-dijon.fr`, `opera-nancy.fr`, `www.opera-nancy.fr`.
+  Vraag elke nieuwe host aan met een goedkeuring van de eigenaar. Een host die doorstuurt (bijv. naar `www.`)
+  moet er ook op.
 - Bachtrack-resultaten komen via een POST naar `json/search/deferred-results`; de automatische toestemmingscontrole
   weigert die als losse opvraag. Daarom het vaste script met een allow-regel in `.claude/settings.json`.
   Of zo'n regel in een geplande run werkt, werd in Bach Solo Live op 21 december 2026 voor het eerst getest —
@@ -105,7 +103,7 @@ Bourbonne-les-Bains, Langres, Chaumont, Vesoul, Jussey, Luxeuil-les-Bains, Plomb
 Vittel/Contrexéville, Neufchâteau, Épinal, Gray. Denk aan: de agenda's van de gemeenten en
 toeristenbureaus, parochies en kathedralen (Langres), lokale festivals (zomer), koren en harmonieën,
 de departementale agenda's van Haute-Marne, Haute-Saône en Vosges, en jds.fr / Bachtrack voor wat
-daar binnen het gebied valt. Voeg elke nieuwe host toe aan de allowlist van "muziek" (de eigenaar keurt dat goed).
+daar binnen het gebied valt. Voeg elke nieuwe host toe aan de allowlist van "concerten-melay" (de eigenaar keurt dat goed).
 
 | Bron | Plaats | Hoe lezen |
 |---|---|---|
