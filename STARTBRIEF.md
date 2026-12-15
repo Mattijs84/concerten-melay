@@ -7,20 +7,21 @@ zijn de code, de taakinstructie en de git-geschiedenis de bron.
 
 ## Doel
 
-Een website met live concerten rond Melay (Haute-Marne, Grand Est), automatisch elke week bijgewerkt,
+Een website met live concerten rond Melay (Haute-Marne, Grand Est, bij Bourbonne-les-Bains), automatisch elke week bijgewerkt,
 gepubliceerd via GitHub Pages, op dezelfde manier als Bach Solo Live.
 
-### Aannames — eerst laten bevestigen door de eigenaar
+### Keuzes van de eigenaar (15 december 2026)
 
-Deze keuzes zijn nog niet gemaakt. Vraag ze na voordat je bouwt:
-
-| Vraag | Aanname tot er antwoord is |
+| Vraag | Keuze |
 |---|---|
-| Welke concerten? | Klassieke muziek: orkest, kamermuziek, recitals, koor, oratorium, orgel, oude muziek, opera in concertvorm |
-| Gebied | Binnen ± 2 uur rijden van Melay (zelfde regio als regio 2 op het Passieblad van Bach Solo Live) |
-| Periode | Steeds de komende 12 maanden |
+| Welke concerten? | Klassieke muziek, volksmuziek, koormuziek en religieuze muziek (ook amateurkoren en kerkconcerten, tenzij de eigenaar anders beslist) |
+| Gebied | Binnen ± 1 uur rijden van Melay; vermeld per concert de geschatte reistijd |
+| Periode | Steeds de komende 3 maanden |
 | Taal van de site | Nederlands (programma's mogen in de originele taal blijven) |
-| Indeling | Eén lijst op datum, te filteren op stad/afstand en soort concert |
+| Indeling | Nog open; voorstel: één lijst op datum, te filteren op soort (klassiek / volks / koor / religieus) en plaats |
+
+Gebruik voor elk concert een veld met het soort (een of meer van de vier) en een veld met de reistijd,
+bijv. "± 45 min rijden van Melay (schatting)". Neem niets op dat duidelijk verder dan een uur rijden ligt.
 
 ## Wat er al klaarstaat
 
@@ -95,8 +96,16 @@ Elke les hieronder kostte minstens één foute of gemiste vermelding.
 
 ## Bronnen om mee te beginnen (regio Melay)
 
-Uit Bach Solo Live, nog niet volledig: de nieuwe sessie moet de regio verder verkennen (Langres, Chaumont,
-Vesoul, Épinal, Belfort, Troyes, Bourbonne-les-Bains, festivals in de zomer).
+Let op: Bach Solo Live zocht binnen ± 2 uur rijden. Met de grens van ± 1 uur vallen de meeste bronnen
+hieronder **buiten** het gebied (Metz, Mulhouse, Bazel en Dornach zeker; Dijon en Nancy waarschijnlijk,
+reistijd controleren). Ze zijn vooral nuttig als voorbeeld van hoe zulke agenda's te lezen zijn.
+
+De echte bronnen moet de nieuwe sessie eerst zoeken, in plaatsen binnen ongeveer een uur (schatting, controleren):
+Bourbonne-les-Bains, Langres, Chaumont, Vesoul, Jussey, Luxeuil-les-Bains, Plombières-les-Bains,
+Vittel/Contrexéville, Neufchâteau, Épinal, Gray. Denk aan: de agenda's van de gemeenten en
+toeristenbureaus, parochies en kathedralen (Langres), lokale festivals (zomer), koren en harmonieën,
+de departementale agenda's van Haute-Marne, Haute-Saône en Vosges, en jds.fr / Bachtrack voor wat
+daar binnen het gebied valt. Voeg elke nieuwe host toe aan de allowlist van "muziek" (de eigenaar keurt dat goed).
 
 | Bron | Plaats | Hoe lezen |
 |---|---|---|
