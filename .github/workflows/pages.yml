@@ -3,7 +3,7 @@ name: Publish site
 on:
   push:
     branches: [main]
-    paths: ["cellosuites/**", "scripts/check_concerts.py", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/check_concerts.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,10 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check concert data
-        run: python3 scripts/check_concerts.py cellosuites/index.html
+        run: python3 scripts/check_concerts.py site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: cellosuites
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
